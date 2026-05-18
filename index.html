@@ -827,6 +827,50 @@
       animation-duration: .48s;
     }
 
+    .finger-guide {
+      position: absolute;
+      z-index: 15;
+      left: 50%;
+      top: 47%;
+      width: 162px;
+      height: 76px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%) rotate(-15deg);
+    }
+
+    .finger-guide.show {
+      animation: guideFade 3.8s ease forwards;
+    }
+
+    .finger-guide::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      top: 33px;
+      width: 150px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .92), rgba(37, 244, 238, .95), transparent);
+      box-shadow: 0 0 18px rgba(37, 244, 238, .72);
+      animation: guideTrail 1.4s ease-in-out infinite;
+    }
+
+    .finger-guide::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 15px;
+      width: 30px;
+      height: 42px;
+      border-radius: 18px 18px 14px 14px;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .98) 0 7px, transparent 8px),
+        linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .62));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .42), 0 0 22px rgba(255, 255, 255, .26);
+      animation: guideFinger 1.4s cubic-bezier(.2, .8, .18, 1) infinite;
+    }
+
     .particles {
       position: absolute;
       z-index: 11;
@@ -906,9 +950,9 @@
     }
 
     .crusher-buttons {
-      width: min(326px, 100%);
+      width: min(352px, 100%);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       order: 2;
     }
@@ -946,6 +990,13 @@
       border-color: rgba(116, 255, 170, .72);
       background: linear-gradient(135deg, #9dff77, #25f4ee);
       box-shadow: 0 12px 28px rgba(37, 244, 238, .26);
+    }
+
+    .recut-btn {
+      color: #160b02;
+      border-color: rgba(247, 201, 72, .78);
+      background: linear-gradient(135deg, #f7c948, #ff7a45);
+      box-shadow: 0 12px 28px rgba(247, 201, 72, .22);
     }
 
     .share-object-btn {
@@ -1205,6 +1256,226 @@
       font-weight: 950;
     }
 
+    .combo-screen {
+      background:
+        radial-gradient(circle at 32% 18%, rgba(247, 201, 72, .22), transparent 25%),
+        radial-gradient(circle at 84% 30%, rgba(37, 244, 238, .2), transparent 27%),
+        radial-gradient(circle at 18% 82%, rgba(254, 44, 85, .18), transparent 29%),
+        linear-gradient(150deg, #070809 0%, #15191a 52%, #070707 100%);
+    }
+
+    .combo-head {
+      position: absolute;
+      z-index: 8;
+      top: 42px;
+      left: 22px;
+      right: 22px;
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .combo-title {
+      display: grid;
+      gap: 4px;
+    }
+
+    .combo-title strong {
+      color: #fff;
+      font-size: 24px;
+      font-weight: 950;
+      line-height: 1;
+    }
+
+    .combo-title span {
+      color: rgba(255, 255, 255, .58);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .combo-score {
+      min-width: 74px;
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .09);
+      color: rgba(255, 255, 255, .78);
+      text-align: right;
+      font-size: 12px;
+      font-weight: 900;
+      backdrop-filter: blur(14px);
+    }
+
+    .combo-score b {
+      display: block;
+      color: #fff;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .combo-board {
+      position: absolute;
+      z-index: 9;
+      left: 50%;
+      top: 52%;
+      width: min(330px, calc(100% - 34px));
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      transform: translate(-50%, -50%);
+      touch-action: none;
+    }
+
+    .emotion-tile {
+      position: relative;
+      min-height: 112px;
+      display: grid;
+      place-items: center;
+      padding: 11px 8px;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 8px;
+      overflow: hidden;
+      color: rgba(255, 255, 255, .62);
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255, 255, 255, .22), transparent 24%),
+        linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .035));
+      box-shadow: inset 0 -14px 22px rgba(0, 0, 0, .18), 0 18px 30px rgba(0, 0, 0, .2);
+      font-size: 18px;
+      font-weight: 950;
+      line-height: 1.08;
+      text-align: center;
+      text-wrap: balance;
+      transform: translateZ(0);
+      transition: transform .22s ease, opacity .22s ease, border-color .22s ease, color .22s ease;
+    }
+
+    .emotion-tile::before {
+      content: "";
+      position: absolute;
+      inset: -36%;
+      opacity: .28;
+      background: conic-gradient(from 120deg, var(--tile-a), transparent, var(--tile-b), transparent, var(--tile-a));
+      animation: tileGlow 3.2s linear infinite;
+    }
+
+    .emotion-tile span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 8px 20px rgba(0, 0, 0, .42);
+    }
+
+    .emotion-tile.active {
+      color: #fff;
+      border-color: rgba(255, 255, 255, .58);
+      box-shadow:
+        inset 0 -18px 26px rgba(0, 0, 0, .2),
+        0 0 0 2px rgba(37, 244, 238, .28),
+        0 20px 42px rgba(37, 244, 238, .18);
+      transform: translateY(-8px) scale(1.05);
+      animation: activeTile 1s ease-in-out infinite alternate;
+    }
+
+    .emotion-tile.pop {
+      animation: tilePop .62s cubic-bezier(.12, 1.1, .16, 1) forwards;
+    }
+
+    .emotion-tile.cleared {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(.35);
+    }
+
+    .emotion-tile:nth-child(4) {
+      grid-column: 1 / span 1;
+      transform: translateX(58px);
+    }
+
+    .emotion-tile:nth-child(5) {
+      grid-column: 2;
+      transform: translateX(58px);
+    }
+
+    .emotion-tile:nth-child(4).active {
+      transform: translate(58px, -8px) scale(1.05);
+    }
+
+    .emotion-tile:nth-child(5).active {
+      transform: translate(58px, -8px) scale(1.05);
+    }
+
+    .emotion-tile:nth-child(4).cleared,
+    .emotion-tile:nth-child(5).cleared {
+      transform: translateX(58px) scale(.35);
+    }
+
+    .combo-tip {
+      position: absolute;
+      z-index: 8;
+      left: 28px;
+      right: 28px;
+      bottom: 58px;
+      color: rgba(255, 255, 255, .62);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.35;
+      text-align: center;
+      text-wrap: balance;
+      pointer-events: none;
+    }
+
+    .combo-screen .quote {
+      top: 50%;
+      z-index: 18;
+    }
+
+    .combo-screen .quote-line {
+      padding: 16px 18px;
+      border: 1px solid rgba(255, 255, 255, .18);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .42);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, .32);
+    }
+
+    .ice-crack {
+      position: absolute;
+      z-index: 24;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(106deg, transparent 0 36%, rgba(227, 252, 255, .95) 36.2% 36.8%, transparent 37% 100%),
+        linear-gradient(36deg, transparent 0 48%, rgba(255, 255, 255, .9) 48.2% 49%, transparent 49.2% 100%),
+        linear-gradient(154deg, transparent 0 55%, rgba(120, 237, 255, .82) 55.2% 56%, transparent 56.2% 100%),
+        linear-gradient(72deg, transparent 0 42%, rgba(255, 255, 255, .72) 42.2% 42.9%, transparent 43.1% 100%),
+        radial-gradient(circle at 50% 46%, rgba(227, 252, 255, .52), transparent 21%);
+      filter: drop-shadow(0 0 18px rgba(120, 237, 255, .92));
+      transform: scale(.96);
+    }
+
+    .ice-crack::before,
+    .ice-crack::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(18deg, transparent 0 50%, rgba(255, 255, 255, .88) 50.2% 50.8%, transparent 51% 100%),
+        linear-gradient(128deg, transparent 0 47%, rgba(120, 237, 255, .76) 47.2% 47.9%, transparent 48.1% 100%),
+        linear-gradient(84deg, transparent 0 61%, rgba(255, 255, 255, .66) 61.2% 61.7%, transparent 62% 100%);
+      clip-path: polygon(8% 0, 94% 0, 100% 100%, 0 100%);
+    }
+
+    .ice-crack::after {
+      transform: rotate(180deg) scaleX(.92);
+      opacity: .78;
+    }
+
+    .ice-crack.show {
+      animation: iceFinal .95s cubic-bezier(.12, .9, .16, 1) forwards;
+    }
+
     @keyframes cameraDrift {
       from { transform: translate3d(-1%, -1%, 0) scale(1.04); }
       to { transform: translate3d(1.5%, 1%, 0) scale(1.08); }
@@ -1235,6 +1506,23 @@
       0% { opacity: 0; transform: translate(-50%, -50%) scale(.2); }
       22% { opacity: 1; transform: translate(-50%, -50%) scale(1.65); }
       100% { opacity: 0; transform: translate(-50%, -50%) scale(3.2); filter: blur(3px); }
+    }
+
+    @keyframes guideFade {
+      0%, 8% { opacity: 0; }
+      18%, 76% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes guideFinger {
+      0%, 100% { transform: translateX(0) scale(.96); }
+      50% { transform: translateX(116px) scale(1.04); }
+    }
+
+    @keyframes guideTrail {
+      0%, 100% { transform: scaleX(.18); opacity: .2; }
+      46% { transform: scaleX(1); opacity: 1; }
+      70% { transform: scaleX(.72); opacity: .48; }
     }
 
     @keyframes burst {
@@ -1304,6 +1592,28 @@
       }
     }
 
+    @keyframes tileGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes activeTile {
+      from { filter: saturate(1) brightness(1); }
+      to { filter: saturate(1.28) brightness(1.12); }
+    }
+
+    @keyframes tilePop {
+      0% { opacity: 1; transform: translateY(-8px) scale(1.05) rotate(0); filter: blur(0); }
+      42% { opacity: 1; transform: translateY(-16px) scale(1.18) rotate(-4deg); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(28px) scale(.28) rotate(13deg); filter: blur(8px); }
+    }
+
+    @keyframes iceFinal {
+      0% { opacity: 0; transform: scale(.88); filter: blur(8px) drop-shadow(0 0 0 rgba(120, 237, 255, 0)); }
+      18% { opacity: 1; transform: scale(1.02); filter: blur(0) drop-shadow(0 0 26px rgba(120, 237, 255, 1)); }
+      64% { opacity: .9; transform: scale(1.08); filter: blur(.4px) drop-shadow(0 0 40px rgba(255, 255, 255, .92)); }
+      100% { opacity: 0; transform: scale(1.18); filter: blur(5px) drop-shadow(0 0 18px rgba(120, 237, 255, .48)); }
+    }
+
     @media (max-width: 370px) {
       .channels { gap: 10px; font-size: 13px; }
       .crusher-actions { gap: 8px; left: 10px; right: 10px; }
@@ -1312,6 +1622,12 @@
       .share-card { width: min(282px, 100%); padding: 12px; }
       .replay-slash { width: 216px; }
       .share-sheet { min-height: 43%; padding: 18px 16px 22px; }
+      .combo-board { gap: 9px; }
+      .emotion-tile { min-height: 98px; font-size: 16px; }
+      .emotion-tile:nth-child(4),
+      .emotion-tile:nth-child(5) { transform: translateX(53px); }
+      .emotion-tile:nth-child(4).active,
+      .emotion-tile:nth-child(5).active { transform: translate(53px, -8px) scale(1.05); }
     }
   </style>
 </head>
@@ -1401,6 +1717,27 @@
         sound: "低频爆破",
         quote: "钱包先撤退，气势必须留在战场。",
         group: "今日已有 52.0万人爆破了「房租」"
+      },
+      {
+        word: "已读不回",
+        type: "ice",
+        sound: "冷场碎裂",
+        quote: "消息沉底就沉底，我的情绪不上供。",
+        group: "今日已有 39.7万人切碎了「已读不回」"
+      },
+      {
+        word: "失眠到天亮",
+        type: "slime",
+        sound: "黏腻撕裂",
+        quote: "睡意不来，我先把焦虑赶出房间。",
+        group: "今日已有 33.4万人扯碎了「失眠」"
+      },
+      {
+        word: "方案临时重做",
+        type: "balloon",
+        sound: "压力爆破",
+        quote: "方案能推翻，我的下班意志不能。",
+        group: "今日已有 47.8万人爆破了「方案重做」"
       }
     ];
 
@@ -1411,7 +1748,8 @@
       { kind: "video", data: videos[2] },
       { kind: "video", data: videos[3] },
       { kind: "video", data: videos[4] },
-      { kind: "crusher", seed: 1 }
+      { kind: "crusher", seed: 1 },
+      { kind: "combo" }
     ];
 
     const cutTips = [
@@ -1425,6 +1763,7 @@
     ];
 
     let hasTriedCrusher = false;
+    let hasShownCrusherGuide = false;
 
     function makeVideoPage(data, index) {
       const screen = document.createElement("section");
@@ -1451,11 +1790,13 @@
           <div class="cut-tip"></div>
           <div class="cut-line"></div>
         </div>
+        <div class="finger-guide"></div>
         <div class="particles"></div>
         <div class="quote"><div class="quote-line"></div></div>
         <div class="crusher-actions">
           <div class="crusher-buttons">
             <button class="crusher-btn next-worry-btn" type="button">换个烦恼</button>
+            <button class="crusher-btn recut-btn" type="button">再切一次</button>
             <button class="crusher-btn share-trigger-btn" type="button">分享给ta切一刀</button>
           </div>
           <article class="share-card" aria-label="分享战报">
@@ -1496,6 +1837,29 @@
       return screen;
     }
 
+    function makeComboPage() {
+      const screen = document.createElement("section");
+      screen.className = "screen combo-screen";
+      screen.innerHTML = `
+        <div class="crusher-bg-video"></div>
+        <div class="combo-head">
+          <div class="combo-title">
+            <strong>情绪消消乐</strong>
+            <span>划过多个块，一刀也能清场</span>
+          </div>
+          <div class="combo-score">已粉碎<b>0</b></div>
+        </div>
+        <div class="combo-board"></div>
+        <div class="particles"></div>
+        <div class="quote"><div class="quote-line"></div></div>
+        <div class="cut-line"></div>
+        <div class="ice-crack"></div>
+        <div class="combo-tip">一刀穿过多个情绪块，可以连消；横扫整片会直接清空。</div>
+      `;
+      initCombo(screen);
+      return screen;
+    }
+
     function initCrusher(screen, seed) {
       let cursor = seed;
       let armed = true;
@@ -1503,10 +1867,12 @@
       let stroke = null;
       let requiredHits = 1;
       let hitCount = 0;
+      let recutPenalty = 0;
       let lastTip = -1;
       const target = screen.querySelector(".target-word");
       const cutTip = screen.querySelector(".cut-tip");
       const cutLine = screen.querySelector(".cut-line");
+      const fingerGuide = screen.querySelector(".finger-guide");
       const particles = screen.querySelector(".particles");
       const quote = screen.querySelector(".quote-line");
       const actions = screen.querySelector(".crusher-actions");
@@ -1521,13 +1887,16 @@
       const shareTrigger = screen.querySelector(".share-trigger-btn");
       const shareSheetClose = screen.querySelector(".share-sheet-close");
       const nextWorry = screen.querySelector(".next-worry-btn");
+      const recut = screen.querySelector(".recut-btn");
       let shareTimer = null;
+      let guideTimer = null;
 
       const load = () => {
         const item = crusherDeck[cursor % crusherDeck.length];
         screen.dataset.word = item.word;
         screen.dataset.crushReady = "true";
-        requiredHits = hasTriedCrusher ? 3 + Math.floor(Math.random() * 2) : 1;
+        requiredHits = (hasTriedCrusher ? 3 + Math.floor(Math.random() * 2) : 1) + recutPenalty;
+        screen.dataset.requiredHits = requiredHits;
         hitCount = 0;
         target.className = `target-word ${item.type}`;
         target.textContent = item.word;
@@ -1541,6 +1910,20 @@
         shareSheet.classList.remove("open");
         if (shareTimer) window.clearTimeout(shareTimer);
         armed = true;
+        if (!hasShownCrusherGuide) showGuide();
+      };
+
+      const hideGuide = () => {
+        fingerGuide.classList.remove("show");
+        if (guideTimer) window.clearTimeout(guideTimer);
+      };
+
+      const showGuide = () => {
+        hasShownCrusherGuide = true;
+        fingerGuide.classList.remove("show");
+        void fingerGuide.offsetWidth;
+        fingerGuide.classList.add("show");
+        guideTimer = window.setTimeout(hideGuide, 3900);
       };
 
       const registerHit = (gesture = {}) => {
@@ -1665,6 +2048,7 @@
       };
 
       screen.addEventListener("pointerdown", (event) => {
+        hideGuide();
         start = { x: event.clientX, y: event.clientY, t: performance.now() };
         stroke = {
           lastX: event.clientX,
@@ -1755,6 +2139,13 @@
         load();
       });
 
+      recut.addEventListener("click", (event) => {
+        event.stopPropagation();
+        recutPenalty += 2;
+        hasTriedCrusher = true;
+        load();
+      });
+
       shareTrigger.addEventListener("click", (event) => {
         event.stopPropagation();
         actions.classList.remove("ready");
@@ -1769,8 +2160,246 @@
       load();
     }
 
+    function initCombo(screen) {
+      let activeIndex = 0;
+      let solvedCount = 0;
+      let start = null;
+      let stroke = null;
+      let locked = false;
+      const cleared = new Set();
+      const board = screen.querySelector(".combo-board");
+      const particles = screen.querySelector(".particles");
+      const quote = screen.querySelector(".quote-line");
+      const cutLine = screen.querySelector(".cut-line");
+      const iceCrack = screen.querySelector(".ice-crack");
+      const score = screen.querySelector(".combo-score b");
+      const comboDeck = crusherDeck.slice(0, 5);
+      const tileColors = [
+        ["rgba(254, 44, 85, .72)", "rgba(247, 201, 72, .68)"],
+        ["rgba(37, 244, 238, .7)", "rgba(94, 227, 125, .64)"],
+        ["rgba(255, 255, 255, .58)", "rgba(120, 237, 255, .62)"],
+        ["rgba(247, 201, 72, .72)", "rgba(254, 44, 85, .52)"],
+        ["rgba(120, 237, 255, .62)", "rgba(255, 255, 255, .5)"],
+        ["rgba(94, 227, 125, .68)", "rgba(183, 255, 104, .62)"],
+        ["rgba(254, 44, 85, .62)", "rgba(37, 244, 238, .58)"]
+      ];
+
+      comboDeck.forEach((item, index) => {
+        const tile = document.createElement("button");
+        tile.className = "emotion-tile";
+        tile.type = "button";
+        tile.innerHTML = `<span>${item.word}</span>`;
+        tile.style.setProperty("--tile-a", tileColors[index % tileColors.length][0]);
+        tile.style.setProperty("--tile-b", tileColors[index % tileColors.length][1]);
+        board.appendChild(tile);
+      });
+
+      const tiles = [...board.querySelectorAll(".emotion-tile")];
+
+      const setActive = (index) => {
+        if (index >= comboDeck.length) {
+          finishCombo();
+          return;
+        }
+        activeIndex = index;
+        locked = false;
+        quote.className = "quote-line";
+        quote.textContent = "";
+        particles.innerHTML = "";
+        iceCrack.classList.remove("show");
+        tiles.forEach((tile, tileIndex) => {
+          tile.classList.remove("active");
+          if (cleared.has(tileIndex)) {
+            tile.classList.add("cleared");
+            tile.disabled = true;
+            return;
+          }
+          tile.classList.remove("pop", "cleared");
+          tile.disabled = false;
+          tile.style.opacity = tileIndex === activeIndex ? "1" : ".64";
+        });
+        tiles[activeIndex]?.classList.add("active");
+      };
+
+      const finishCombo = () => {
+        locked = true;
+        tiles.forEach((tile) => {
+          tile.classList.remove("active");
+          tile.disabled = true;
+          tile.style.opacity = ".16";
+        });
+        quote.textContent = "全部清空，今天的情绪库存冻结报废。";
+        quote.classList.remove("show");
+        void quote.offsetWidth;
+        quote.classList.add("show");
+        iceCrack.classList.remove("show");
+        void iceCrack.offsetWidth;
+        iceCrack.classList.add("show");
+        screen.classList.remove("quake");
+        void screen.offsetWidth;
+        screen.classList.add("quake");
+        if (navigator.vibrate) navigator.vibrate([22, 38, 22, 54]);
+      };
+
+      const fireSlash = (angle, dy) => {
+        const rect = screen.getBoundingClientRect();
+        cutLine.style.setProperty("--slash-w", `${Math.min(500, rect.width * 1.14)}px`);
+        cutLine.style.setProperty("--slash-x", `${-rect.width * .54}px`);
+        cutLine.style.setProperty("--slash-y", `${dy}px`);
+        cutLine.style.setProperty("--slash-r", `${angle}deg`);
+        cutLine.classList.remove("fire");
+        void cutLine.offsetWidth;
+        cutLine.classList.add("fire");
+      };
+
+      const nextUnclearedIndex = (from = 0) => {
+        for (let offset = 0; offset < comboDeck.length; offset++) {
+          const index = (from + offset) % comboDeck.length;
+          if (!cleared.has(index)) return index;
+        }
+        return comboDeck.length;
+      };
+
+      const lineIntersectsRect = (x1, y1, x2, y2, rect) => {
+        const expanded = {
+          left: rect.left - 14,
+          right: rect.right + 14,
+          top: rect.top - 14,
+          bottom: rect.bottom + 14
+        };
+        const minX = Math.min(x1, x2);
+        const maxX = Math.max(x1, x2);
+        const minY = Math.min(y1, y2);
+        const maxY = Math.max(y1, y2);
+        return maxX >= expanded.left && minX <= expanded.right && maxY >= expanded.top && minY <= expanded.bottom;
+      };
+
+      const getHitIndexes = (from, to) => {
+        return tiles.reduce((indexes, tile, index) => {
+          if (cleared.has(index)) return indexes;
+          if (lineIntersectsRect(from.x, from.y, to.x, to.y, tile.getBoundingClientRect())) indexes.push(index);
+          return indexes;
+        }, []);
+      };
+
+      const popTiles = (indexes, gesture = {}) => {
+        if (locked) return;
+        locked = true;
+        hasTriedCrusher = true;
+        const uniqueIndexes = [...new Set(indexes)].filter((index) => !cleared.has(index));
+        if (!uniqueIndexes.length) {
+          locked = false;
+          return;
+        }
+        const leadIndex = uniqueIndexes[uniqueIndexes.length - 1];
+        const item = comboDeck[leadIndex];
+        fireSlash(gesture.angle ?? -16, gesture.dy ?? -6);
+        uniqueIndexes.forEach((index) => {
+          cleared.add(index);
+          tiles[index].classList.remove("active");
+          tiles[index].classList.add("pop", "cleared");
+          spawnComboShards(comboDeck[index].type, tiles[index]);
+        });
+        screen.classList.remove("quake");
+        void screen.offsetWidth;
+        screen.classList.add("quake");
+        if (navigator.vibrate) navigator.vibrate(uniqueIndexes.length > 2 ? [16, 18, 28, 36] : [16, 24, 36]);
+        window.setTimeout(() => {
+          quote.textContent = item.quote;
+          quote.classList.remove("show");
+          void quote.offsetWidth;
+          quote.classList.add("show");
+          solvedCount = cleared.size;
+          score.textContent = solvedCount;
+        }, 260);
+        window.setTimeout(() => {
+          if (cleared.size >= comboDeck.length) finishCombo();
+          else setActive(nextUnclearedIndex(leadIndex + 1));
+        }, cleared.size >= comboDeck.length ? 2900 : 3300);
+      };
+
+      const spawnComboShards = (type, tile) => {
+        const palette = {
+          ice: ["#dffbff", "#78edff", "#ffffff", "#9ad8ff"],
+          slime: ["#5ee37d", "#b7ff68", "#2bbf66", "#d9ffd7"],
+          balloon: ["#fe2c55", "#ff8a9e", "#f7c948", "#fff1f3"]
+        }[type];
+        const screenBox = screen.getBoundingClientRect();
+        const tileBox = tile.getBoundingClientRect();
+        const cx = ((tileBox.left + tileBox.width / 2 - screenBox.left) / screenBox.width) * 100;
+        const cy = ((tileBox.top + tileBox.height / 2 - screenBox.top) / screenBox.height) * 100;
+        for (let i = 0; i < 28; i++) {
+          const shard = document.createElement("span");
+          const theta = (Math.PI * 2 * i) / 28 + Math.random() * .72;
+          const radius = 68 + Math.random() * 170;
+          shard.className = "shard";
+          shard.style.setProperty("--sx", `${cx + (Math.random() - .5) * 8}%`);
+          shard.style.setProperty("--sy", `${cy + (Math.random() - .5) * 8}%`);
+          shard.style.setProperty("--dx", `${Math.cos(theta) * radius}px`);
+          shard.style.setProperty("--dy", `${Math.sin(theta) * radius + Math.random() * 52}px`);
+          shard.style.setProperty("--rot", `${(Math.random() * 560 - 280).toFixed(1)}deg`);
+          shard.style.setProperty("--sc", `${(.55 + Math.random() * 1.15).toFixed(2)}`);
+          shard.style.setProperty("--size", `${(5 + Math.random() * 14).toFixed(1)}px`);
+          shard.style.setProperty("--radius", type === "ice" ? "2px" : type === "slime" ? "45% 55% 60% 38%" : "50%");
+          shard.style.setProperty("--shade", palette[i % palette.length]);
+          shard.style.setProperty("--shadow", palette[(i + 1) % palette.length]);
+          shard.style.setProperty("--dur", `${(1 + Math.random() * .72).toFixed(2)}s`);
+          particles.appendChild(shard);
+        }
+      };
+
+      screen.addEventListener("pointerdown", (event) => {
+        if (locked) return;
+        start = { x: event.clientX, y: event.clientY, t: performance.now() };
+        stroke = { lastX: event.clientX, lastY: event.clientY, angle: -16, speed: 0 };
+      });
+
+      screen.addEventListener("pointermove", (event) => {
+        if (!start || !stroke || locked) return;
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 64) {
+          const dt = Math.max(1, performance.now() - start.t);
+          stroke.speed = dist / dt * 1000;
+          stroke.angle = Math.atan2(dy, dx) * 180 / Math.PI;
+          stroke.lastX = event.clientX;
+          stroke.lastY = event.clientY;
+        }
+      });
+
+      screen.addEventListener("pointerup", (event) => {
+        if (!start || locked) {
+          start = null;
+          stroke = null;
+          return;
+        }
+        const dx = event.clientX - start.x;
+        const dy = event.clientY - start.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 68) {
+          const hits = getHitIndexes(start, { x: event.clientX, y: event.clientY });
+          popTiles(hits.length ? hits : [activeIndex], {
+            angle: Math.atan2(dy, dx) * 180 / Math.PI,
+            dy: Math.max(-38, Math.min(38, dy * .12))
+          });
+        }
+        start = null;
+        stroke = null;
+      });
+
+      screen.addEventListener("pointercancel", () => {
+        start = null;
+        stroke = null;
+      });
+
+      setActive(0);
+    }
+
     pages.forEach((page, index) => {
-      feed.appendChild(page.kind === "video" ? makeVideoPage(page.data, index) : makeCrusherPage(page.seed));
+      if (page.kind === "video") feed.appendChild(makeVideoPage(page.data, index));
+      if (page.kind === "crusher") feed.appendChild(makeCrusherPage(page.seed));
+      if (page.kind === "combo") feed.appendChild(makeComboPage());
     });
 
     const params = new URLSearchParams(location.search);
